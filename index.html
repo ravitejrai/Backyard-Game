@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Backyard – Cozy Yard Care Game</title>
+  <link rel="stylesheet" href="src/css/main.css" />
+  <link rel="stylesheet" href="src/css/character-select.css" />
+  <link rel="stylesheet" href="src/css/game.css" />
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+</head>
+<body>
+
+  <!-- ===================== SCREEN: TITLE ===================== -->
+  <div id="screen-title" class="screen active">
+    <div class="title-bg">
+      <div class="title-sun"></div>
+      <div class="title-cloud c1"></div>
+      <div class="title-cloud c2"></div>
+      <div class="title-ground"></div>
+      <div class="title-tree t1">🌳</div>
+      <div class="title-tree t2">🌲</div>
+    </div>
+    <div class="title-card">
+      <h1>🌻 My Backyard</h1>
+      <p class="subtitle">A cozy yard-care adventure</p>
+      <button class="btn-primary" id="btn-start">Play Now</button>
+    </div>
+  </div>
+
+  <!-- ===================== SCREEN: CHARACTER SELECT ===================== -->
+  <div id="screen-character" class="screen">
+    <h2>Who are you today?</h2>
+    <div class="character-grid">
+      <div class="char-card" data-char="boy">
+        <div class="char-sprite boy-sprite idle"></div>
+        <span>Boy</span>
+      </div>
+      <div class="char-card" data-char="girl">
+        <div class="char-sprite girl-sprite idle"></div>
+        <span>Girl</span>
+      </div>
+    </div>
+    <p class="hint">Click a character to choose</p>
+  </div>
+
+  <!-- ===================== SCREEN: GAME ===================== -->
+  <div id="screen-game" class="screen">
+
+    <!-- HUD -->
+    <div id="hud">
+      <div id="hud-tasks">
+        <span>Tasks Today</span>
+        <div id="task-list"></div>
+      </div>
+      <div id="hud-center">
+        <span id="time-display">🌤 Morning</span>
+      </div>
+      <div id="hud-tools">
+        <button class="tool-btn active" data-tool="hand" title="Hand">✋</button>
+        <button class="tool-btn" data-tool="watercan" title="Water Can">🪣</button>
+        <button class="tool-btn" data-tool="rake"    title="Rake">🌾</button>
+        <button class="tool-btn" data-tool="seeds"   title="Seeds">🌱</button>
+        <button class="tool-btn" data-tool="food"    title="Animal Food">🍞</button>
+        <button class="tool-btn" data-tool="axe"     title="Add/Remove">🪚</button>
+      </div>
+      <button id="btn-customize">🎨 Customize</button>
+    </div>
+
+    <!-- 3D BACKYARD SCENE (Three.js renders here) -->
+    <div id="scene">
+      <div id="canvas-container"></div>
+    </div>
+
+    <!-- Floating speech bubble (positioned over 3D player) -->
+    <div class="speech-bubble hidden" id="speech-bubble"></div>
+
+    <!-- Floating action tooltip -->
+    <div id="action-tooltip" class="hidden"></div>
+
+    <!-- Inventory bar -->
+    <div id="inventory">
+      <span>🎒 Bag:</span>
+      <div id="inv-slots"></div>
+    </div>
+
+    <!-- Day progress bar -->
+    <div id="day-bar">
+      <div id="day-progress"></div>
+      <span id="day-label">Day 1</span>
+    </div>
+
+  </div><!-- /screen-game -->
+
+  <!-- ===================== PANEL: CUSTOMIZE ===================== -->
+  <div id="panel-customize" class="panel hidden">
+    <div class="panel-header">
+      <h3>🎨 Customize Your Backyard</h3>
+      <button id="btn-close-customize">✕</button>
+    </div>
+    <div class="panel-body">
+
+      <section>
+        <h4>🌿 Grass Type</h4>
+        <div class="option-row">
+          <button class="opt-btn active" data-grass="normal">Normal Green</button>
+          <button class="opt-btn" data-grass="long">Long & Lush</button>
+          <button class="opt-btn" data-grass="dry">Dry & Yellow</button>
+          <button class="opt-btn" data-grass="clover">Clover Patch</button>
+        </div>
+      </section>
+
+      <section>
+        <h4>🏠 BBQ House</h4>
+        <div class="option-row">
+          <button class="opt-btn" id="btn-add-bbq">Add BBQ Hut</button>
+          <button class="opt-btn" id="btn-remove-bbq">Remove BBQ Hut</button>
+        </div>
+      </section>
+
+      <section>
+        <h4>🌳 Trees</h4>
+        <div class="option-row">
+          <button class="opt-btn" id="btn-add-tree">Add Tree</button>
+          <button class="opt-btn" id="btn-remove-tree">Remove Last Tree</button>
+        </div>
+      </section>
+
+      <section>
+        <h4>🛝 Kids Play Area</h4>
+        <div class="option-row">
+          <button class="opt-btn" id="btn-add-play">Add Play Zone</button>
+          <button class="opt-btn" id="btn-remove-play">Remove Play Zone</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Overlay -->
+  <div id="overlay" class="hidden"></div>
+
+  <!-- Notification toast -->
+  <div id="toast" class="hidden"></div>
+
+  <!-- Scripts -->
+  <script src="src/js/state.js"></script>
+  <script src="src/js/utils.js"></script>
+  <script src="src/js/scene3d.js"></script>
+  <script src="src/js/character.js"></script>
+  <script src="src/js/tasks.js"></script>
+  <script src="src/js/interactions.js"></script>
+  <script src="src/js/customize.js"></script>
+  <script src="src/js/daynight.js"></script>
+  <script src="src/js/main.js"></script>
+</body>
+</html>

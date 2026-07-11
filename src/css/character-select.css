@@ -1,0 +1,133 @@
+/* ============================================================
+   CHARACTER-SELECT.CSS
+   ============================================================ */
+#screen-character {
+  background: var(--sky-morning);
+  gap: 24px;
+}
+#screen-character h2 {
+  color: #1b5e20; font-size: 1.8rem;
+  background: rgba(255,255,255,.75);
+  padding: 10px 30px; border-radius: 30px;
+}
+.character-grid {
+  display: flex; gap: 40px;
+}
+.char-card {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  background: rgba(255,255,255,.85);
+  border: 3px solid transparent;
+  border-radius: 20px; padding: 28px 36px;
+  cursor: pointer; font-size: 1.1rem; font-weight: 600; color: #2e7d32;
+  box-shadow: var(--shadow);
+  transition: transform .15s, border-color .15s;
+}
+.char-card:hover { transform: translateY(-6px); border-color: #66bb6a; }
+.char-card.selected { border-color: #388e3c; background: #f1f8e9; }
+.hint { color: #558b2f; font-size: .9rem; }
+
+/* ---- Pixel-art style sprites (pure CSS) ---- */
+.char-sprite {
+  position: relative;
+  width: 48px; height: 72px;
+}
+
+/* Shared body parts */
+.char-sprite::before {  /* head */
+  content: '';
+  position: absolute;
+  width: 30px; height: 28px;
+  border-radius: 50% 50% 45% 45%;
+  left: 9px; top: 0;
+}
+.char-sprite::after {  /* body */
+  content: '';
+  position: absolute;
+  width: 26px; height: 28px;
+  border-radius: 4px;
+  left: 11px; top: 26px;
+}
+
+/* Boy */
+.boy-sprite::before { background: #FDBCB4; }  /* skin */
+.boy-sprite::after  { background: #1565c0; }  /* blue shirt */
+
+/* Girl */
+.girl-sprite::before { background: #FDBCB4; }
+.girl-sprite::after  { background: #e91e63; } /* pink shirt */
+
+/* In-game bigger sprite */
+#player {
+  position: absolute;
+  width: 52px; height: 76px;
+  bottom: 90px;
+  left: 45%;
+  z-index: 50;
+  cursor: pointer;
+  transition: left .12s linear;
+  image-rendering: pixelated;
+}
+#player::before {
+  content: '';
+  position: absolute;
+  width: 32px; height: 30px;
+  border-radius: 50% 50% 45% 45%;
+  left: 10px; top: 0;
+  background: #FDBCB4;
+}
+#player.boy-sprite::after  { background: #1565c0; content:''; position:absolute; width:28px; height:30px; border-radius:4px; left:12px; top:28px; }
+#player.girl-sprite::after { background: #e91e63; content:''; position:absolute; width:28px; height:30px; border-radius:4px; left:12px; top:28px; }
+
+/* Legs (walk animation) */
+.char-leg-l, .char-leg-r {
+  position: absolute;
+  width: 10px; height: 18px;
+  background: #5d4037;
+  border-radius: 0 0 4px 4px;
+  bottom: 0;
+}
+.char-leg-l { left: 12px; }
+.char-leg-r { left: 26px; }
+
+.char-shadow {
+  position: absolute; bottom: -8px; left: 50%;
+  transform: translateX(-50%);
+  width: 36px; height: 8px;
+  background: rgba(0,0,0,.2);
+  border-radius: 50%;
+}
+
+/* Walk animation */
+@keyframes walk-l { 0%,100%{transform:rotate(20deg)} 50%{transform:rotate(-20deg)} }
+@keyframes walk-r { 0%,100%{transform:rotate(-20deg)} 50%{transform:rotate(20deg)} }
+#player.walking .char-leg-l { animation: walk-l .35s ease-in-out infinite; transform-origin: top center; }
+#player.walking .char-leg-r { animation: walk-r .35s ease-in-out infinite; transform-origin: top center; }
+
+/* Tool held by character */
+.char-tool {
+  position: absolute; right: -14px; top: 18px;
+  font-size: 1.3rem;
+  transform-origin: bottom left;
+  animation: tool-idle 2s ease-in-out infinite;
+}
+@keyframes tool-idle { 0%,100%{transform:rotate(-5deg)} 50%{transform:rotate(5deg)} }
+
+/* Speech bubble */
+.speech-bubble {
+  position: absolute;
+  bottom: 80px; left: 50%; transform: translateX(-50%);
+  background: #fff; border-radius: 12px;
+  padding: 6px 12px; white-space: nowrap;
+  font-size: .8rem; color: #333;
+  box-shadow: 0 2px 8px rgba(0,0,0,.2);
+  z-index: 60;
+}
+.speech-bubble::after {
+  content: '';
+  position: absolute; bottom: -8px; left: 50%;
+  transform: translateX(-50%);
+  border: 8px solid transparent;
+  border-top-color: #fff;
+  border-bottom: none;
+}
+.speech-bubble.hidden { display: none; }
